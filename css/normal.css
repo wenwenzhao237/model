@@ -2,94 +2,402 @@
 * MARK: Fonts
 **************************/
 
-@font-face {
-  font-family: "Playfair Display, Comic Relief";
-  src: url(../fonts/ComicRelief-Regular.woff2);
-  font-weight: 400;
-  font-style: normal;
-}
-
-h1 {
-  font-family: "Playfair Display, Comic Relief";
-  font-style: italic;
-  font-weight: 400;
-  font-size: 2.5rem;
-  text-align: center;
-}
+@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,700;1,6..96,700&family=Montserrat:ital,wght@1,300;1,400&display=swap");
 
 /**************************
-* MARK: Custom properties
-**************************/
-
-html {
-  color-scheme: light dark;
-  background-color: #9a9a9a;
-}
-
-/**************************
-* MARK: Algemene Styling
+* MARK: Algemene instellingen
 **************************/
 
 *,
-*::after,
-*::before {
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-img {
-  max-width: 100%;
-}
-
-body {
-  font-family: "Comic Relief", system-ui;
-}
-
-header {
-}
-
-.nail-collage {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 20px;
-  padding: 60px;
-}
-
-.photo {
-  width: 220px;
-  height: 280px;
-  background-color: #eaccd8;
-  border: 8px solid white;
-  border-radius: 8px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-  transition: transform 0.4s ease;
-}
-
-.photo-one {
-  transform: rotate(-8deg);
-}
-
-.photo-two {
-  transform: rotate(3deg);
-}
-
-.photo-three {
-  transform: rotate(9deg);
-}
-
-.photo:hover {
-  transform: rotate(0deg) scale(1.05);
-}
-
-main {
+html {
+  min-height: 100%;
 }
 
 /**************************
-* MARK: Lijstjes
+* MARK: Body en achtergrond
 **************************/
 
-ul {
-  list-style: none;
-  padding: 0;
+body {
   margin: 0;
+  min-height: 100vh;
+  font-family: "Montserrat", sans-serif;
+
+  /* Metallic zilveren achtergrond */
+  background: radial-gradient(
+    ellipse at 35% 20%,
+    #d0d0d0 0%,
+    #c2c2c2 30%,
+    #aaaaaa 65%,
+    #858585 100%
+  );
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+main {
+  width: 100%;
+}
+
+/**************************
+* MARK: Nail section
+**************************/
+
+.nail-section {
+  width: 100%;
+  min-height: 1100px;
+  position: relative;
+  overflow: hidden;
+}
+
+/**************************
+* MARK: Titel
+**************************/
+
+.title-container {
+  position: relative;
+  text-align: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 85px 20px 60px;
+}
+
+.title-container h1 {
+  font-family: "Bodoni Moda", serif;
+  font-size: clamp(3rem, 8vw, 8rem);
+  font-weight: 700;
+  font-style: italic;
+  color: white;
+  margin: 0;
+  line-height: 1.15;
+
+  text-shadow:
+    0 0 4px white,
+    0 0 12px rgba(255, 255, 255, 0.8);
+}
+
+.title-container p {
+  color: white;
+  font-size: clamp(0.8rem, 2vw, 1.4rem);
+  font-style: italic;
+  letter-spacing: 0.08em;
+  margin-top: 15px;
+
+  text-shadow: 0 0 8px white;
+}
+
+/**************************
+* MARK: Sparkles
+**************************/
+
+.sparkle {
+  position: absolute;
+  color: white;
+  text-shadow: 0 0 15px white;
+  pointer-events: none;
+}
+
+.sparkle-top {
+  top: 5px;
+  right: 8%;
+  font-size: 48px;
+}
+
+.sparkle-left {
+  top: 180px;
+  left: 8%;
+  font-size: 35px;
+}
+
+.sparkle-right {
+  top: 180px;
+  right: 8%;
+  font-size: 35px;
+}
+
+/**************************
+* MARK: Carousel
+**************************/
+
+.carousel-section {
+  position: relative;
+  width: 100%;
+  max-width: 1050px;
+  height: 440px;
+  margin: 20px auto 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+
+  perspective: 1200px;
+
+  overflow: visible;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+/**************************
+* MARK: Slides
+**************************/
+
+.slide {
+  position: absolute;
+
+  /* Middelste afbeelding smaller gemaakt */
+  width: 40%;
+  height: 82%;
+
+  top: 9%;
+  left: 50%;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.65s ease,
+    filter 0.65s ease;
+}
+
+/* Middelste afbeelding */
+
+.slide.active {
+  transform: translate(-50%, 0) scale(1);
+
+  opacity: 1;
+  z-index: 5;
+  filter: brightness(1);
+
+  cursor: grab;
+}
+
+/* Afbeelding links */
+
+.slide.prev {
+  transform: translate(-50%, 0) translateX(-82%) scale(0.82);
+
+  opacity: 0.85;
+  z-index: 4;
+  filter: brightness(0.9);
+}
+
+/* Afbeelding rechts */
+
+.slide.next {
+  transform: translate(-50%, 0) translateX(82%) scale(0.82);
+
+  opacity: 0.85;
+  z-index: 4;
+  filter: brightness(0.9);
+}
+
+/* Extra afbeeldingen */
+
+.slide.far-prev {
+  transform: translate(-50%, 0) translateX(-135%) scale(0.65);
+
+  opacity: 0.35;
+  z-index: 2;
+}
+
+.slide.far-next {
+  transform: translate(-50%, 0) translateX(135%) scale(0.65);
+
+  opacity: 0.35;
+  z-index: 2;
+}
+
+/* Verborgen afbeeldingen */
+
+.slide.hidden {
+  transform: translate(-50%, 0) scale(0.5);
+
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/**************************
+* MARK: Afbeeldingen
+**************************/
+
+.slide-image {
+  width: 100%;
+  height: 100%;
+
+  position: relative;
+
+  border: 8px solid white;
+  border-radius: 12px;
+
+  background-color: #eaccd8;
+
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+
+  overflow: hidden;
+}
+
+.slide-image span {
+  position: absolute;
+  bottom: 15px;
+  right: 18px;
+
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  color: rgba(100, 70, 80, 0.7);
+}
+
+/* Tijdelijke kleuren */
+
+.image-one {
+  background: #ffffff;
+}
+
+.image-two {
+  background: #ffffff;
+}
+
+.image-three {
+  background: #ffffff;
+}
+
+.image-four {
+  background: #ffffff;
+}
+
+.image-five {
+  background: #ffffff;
+}
+
+.image-six {
+  background: #ffffff;
+}
+
+/**************************
+* MARK: Pijltjes
+**************************/
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
+  z-index: 10;
+
+  width: 45px;
+  height: 45px;
+
+  border: 1px solid white;
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.3);
+  color: white;
+
+  font-size: 23px;
+  cursor: pointer;
+
+  transition: 0.3s ease;
+}
+
+.arrow:hover {
+  background: white;
+  color: #999999;
+}
+
+.arrow-left {
+  left: 1%;
+}
+
+.arrow-right {
+  right: 1%;
+}
+
+/**************************
+* MARK: Navigatie
+**************************/
+
+.carousel-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 25px;
+  margin: 15px auto 60px;
+
+  color: white;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+}
+
+.dots {
+  display: flex;
+  gap: 12px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+}
+
+.dot.active {
+  background: white;
+  transform: scale(1.5);
+}
+
+/**************************
+* MARK: Responsive
+**************************/
+
+@media (max-width: 700px) {
+  .title-container {
+    padding: 70px 15px 40px;
+  }
+
+  .carousel-section {
+    height: 350px;
+  }
+
+  .slide {
+    width: 48%;
+    height: 78%;
+    top: 11%;
+  }
+
+  .slide.prev {
+    transform: translate(-50%, 0) translateX(-82%) scale(0.78);
+  }
+
+  .slide.next {
+    transform: translate(-50%, 0) translateX(82%) scale(0.78);
+  }
+
+  .arrow {
+    width: 35px;
+    height: 35px;
+    font-size: 18px;
+  }
+
+  .sparkle-left,
+  .sparkle-right {
+    top: 150px;
+    font-size: 25px;
+  }
 }

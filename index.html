@@ -15,36 +15,85 @@
       src="./scripts/main.js"
       defer
     ></script>
+
+    <script src="./scripts/carousel.js" defer></script>
   </head>
   <body>
-    <header>
-      <h1>Inspiration Nails Design ✧</h1>
-      <nav>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="https://github.com/account/repo">Learning Log</a></li>
-        </ul>
-      </nav>
-    </header>
-
-    <section class="nail-collage">
-      <div class="photo photo-one"></div>
-      <div class="photo photo-two"></div>
-      <div class="photo photo-three"></div>
-    </section>
-
     <main>
-      <article>
-        <h2>Vind jouw look</h2>
+      <section class="nail-section">
+        <!-- Titel -->
+        <div class="title-container">
+          <!-- Sparkles -->
+          <div class="sparkle sparkle-top">✦</div>
+          <div class="sparkle sparkle-left">✦</div>
+          <div class="sparkle sparkle-right">✦</div>
 
-        <p></p>
-      </article>
+          <h1 class="poster-title">THE ART OF NAILS</h1>
 
-      <article>
-        <h2>Inspiration</h2>
-      </article>
+          <p class="poster-subtitle">A place where nails become art</p>
+        </div>
+
+        <!-- Image carousel -->
+        <section class="carousel-section">
+          <button class="arrow arrow-left" id="prev">&#8592;</button>
+
+          <div class="carousel" id="carousel">
+            <div class="slide">
+              <div class="slide-image image-one">
+                <span>01</span>
+              </div>
+            </div>
+
+            <div class="slide">
+              <div class="slide-image image-two">
+                <span>02</span>
+              </div>
+            </div>
+
+            <div class="slide">
+              <div class="slide-image image-three">
+                <span>03</span>
+              </div>
+            </div>
+
+            <div class="slide">
+              <div class="slide-image image-four">
+                <span>04</span>
+              </div>
+            </div>
+
+            <div class="slide">
+              <div class="slide-image image-five">
+                <span>05</span>
+              </div>
+            </div>
+
+            <div class="slide">
+              <div class="slide-image image-six">
+                <span>06</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="arrow arrow-right" id="next">&#8594;</button>
+        </section>
+
+        <!-- Navigatie -->
+        <div class="carousel-navigation">
+          <span id="current-number">01</span>
+
+          <div class="dots" id="dots">
+            <button class="dot active" data-index="0"></button>
+            <button class="dot" data-index="1"></button>
+            <button class="dot" data-index="2"></button>
+            <button class="dot" data-index="3"></button>
+            <button class="dot" data-index="4"></button>
+            <button class="dot" data-index="5"></button>
+          </div>
+
+          <span>06</span>
+        </div>
+      </section>
     </main>
-
-    <footer></footer>
   </body>
 </html>
